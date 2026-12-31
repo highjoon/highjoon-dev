@@ -1,13 +1,12 @@
 export interface ApiErrorBody {
   code: string;
-  message: string;
-  details: string[];
+  detail: string;
+  details?: string[];
 }
 
 export interface ApiResult<T> {
   success: boolean;
   data?: T;
-  error?: ApiErrorBody;
   timestamp: string;
 }
 

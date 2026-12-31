@@ -62,9 +62,12 @@ describe('fetchApi', () => {
 
   it('404 는 null 을 반환한다', async () => {
     mockResponse(404, {
-      success: false,
-      error: { code: 'POST_NOT_FOUND', message: '게시물을 찾을 수 없습니다: x', details: [] },
-      timestamp: '',
+      type: 'about:blank',
+      title: 'Not Found',
+      status: 404,
+      detail: '게시물을 찾을 수 없습니다: x',
+      instance: '/api/v1/posts/x',
+      code: 'POST_NOT_FOUND',
     });
 
     await expect(fetchApi('/posts/x')).resolves.toBeNull();
@@ -72,9 +75,12 @@ describe('fetchApi', () => {
 
   it('5xx 는 status 와 code 를 담은 ApiError 를 던진다', async () => {
     mockResponse(500, {
-      success: false,
-      error: { code: 'INTERNAL_ERROR', message: '서버 오류가 발생했습니다', details: [] },
-      timestamp: '',
+      type: 'about:blank',
+      title: 'Internal Server Error',
+      status: 500,
+      detail: '서버 오류가 발생했습니다',
+      instance: '/api/v1/posts',
+      code: 'INTERNAL_ERROR',
     });
 
     const error = await fetchApi('/posts').catch((e: unknown) => e);

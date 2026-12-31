@@ -1,4 +1,4 @@
-import { type ApiResult } from '@/shared/api/types';
+import { type ApiErrorBody, type ApiResult } from '@/shared/api/types';
 
 type QueryValue = string | number | undefined;
 
@@ -37,15 +37,17 @@ export const fetchApi = async <T>(path: string, options: FetchApiOptions = {}): 
     return null;
   }
 
-  const body = (await response.json().catch(() => null)) as ApiResult<T> | null;
-
   if (!response.ok) {
+    const error = (await response.json().catch(() => null)) as ApiErrorBody | null;
+
     throw new ApiError(
       response.status,
-      body?.error?.code ?? null,
-      body?.error?.message ?? `API 요청 실패 (${response.status}): ${method} ${path}`,
+      error?.code ?? null,
+      error?.detail ?? `API 요청 실패 (${response.status}): ${method} ${path}`,
     );
   }
+
+  const body = (await response.json().catch(() => null)) as ApiResult<T> | null;
 
   return body?.data ?? null;
 };
